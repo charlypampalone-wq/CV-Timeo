@@ -8,10 +8,14 @@ Ouvrir `index.html` dans un navigateur récent.
 
 Pour un partage simple par lien, publier le dossier avec GitHub Pages.
 
-## Voix
+## Voix réaliste ElevenLabs
 
-La version publiable utilise la voix du navigateur.
+La version publiée doit être déployée avec Netlify pour utiliser la fonction `/.netlify/functions/tts`.
 
-Le bloc ElevenLabs existe dans `app.js`, mais il est désactivé par défaut pour éviter de publier une clé API dans le code.
+Ajouter dans Netlify une variable d'environnement :
 
-Ne pas publier publiquement une vraie clé API ElevenLabs dans `app.js`.
+```text
+ELEVENLABS_API_KEY=ta_cle_api
+```
+
+La clé ne doit pas être écrite dans `app.js` pour une version publique.

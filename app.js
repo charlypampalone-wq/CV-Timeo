@@ -1,15 +1,10 @@
 const STORAGE_KEY = "timeo_cv_pas_a_pas";
 const VOICE_PREF_KEY = "timeo_voice_preference";
 
-/*
-USAGE LOCAL / PRIVE
-La cle API ElevenLabs est volontairement integree dans le front-end.
-Ne pas publier publiquement cette app avec une vraie cle API.
-*/
 const ELEVENLABS_CONFIG = {
-  enabled: false,
-  apiKey: "COLLER_ICI_MA_CLE_API_ELEVENLABS",
-  voiceId: "COLLER_ICI_MON_VOICE_ID",
+  enabled: true,
+  proxyUrl: "/.netlify/functions/tts",
+  voiceId: "Xb7hH8MSUJpSbSDYk0k2",
   modelId: "eleven_multilingual_v2"
 };
 
@@ -147,10 +142,7 @@ async function speak(text) {
   if (
     useRealisticVoice &&
     ELEVENLABS_CONFIG.enabled &&
-    ELEVENLABS_CONFIG.apiKey &&
-    ELEVENLABS_CONFIG.voiceId &&
-    !ELEVENLABS_CONFIG.apiKey.includes("COLLER_ICI") &&
-    !ELEVENLABS_CONFIG.voiceId.includes("COLLER_ICI")
+    ELEVENLABS_CONFIG.voiceId
   ) {
     try {
       await speakWithElevenLabs(message);
@@ -170,10 +162,7 @@ function canUseElevenLabs() {
   return Boolean(
     useRealisticVoice &&
     ELEVENLABS_CONFIG.enabled &&
-    ELEVENLABS_CONFIG.apiKey &&
-    ELEVENLABS_CONFIG.voiceId &&
-    !ELEVENLABS_CONFIG.apiKey.includes("COLLER_ICI") &&
-    !ELEVENLABS_CONFIG.voiceId.includes("COLLER_ICI")
+    ELEVENLABS_CONFIG.voiceId
   );
 }
 
@@ -194,24 +183,15 @@ function speakWithBrowser(text) {
 }
 
 async function speakWithElevenLabs(text) {
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${ELEVENLABS_CONFIG.voiceId}`;
-
-  const response = await fetch(url, {
+  const response = await fetch(ELEVENLABS_CONFIG.proxyUrl, {
     method: "POST",
     headers: {
-      "Accept": "audio/mpeg",
-      "Content-Type": "application/json",
-      "xi-api-key": ELEVENLABS_CONFIG.apiKey
+      "Content-Type": "application/json"
     },
     body: JSON.stringify({
       text: text,
-      model_id: ELEVENLABS_CONFIG.modelId,
-      voice_settings: {
-        stability: 0.55,
-        similarity_boost: 0.8,
-        style: 0.0,
-        use_speaker_boost: true
-      }
+      voiceId: ELEVENLABS_CONFIG.voiceId,
+      modelId: ELEVENLABS_CONFIG.modelId
     })
   });
 
